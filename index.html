@@ -22,8 +22,6 @@
   --display:'Bebas Neue',sans-serif;
   --body:'Syne',sans-serif;
 }
-/* Zonas sobre imagen/vídeo: fondo azul marino con texto claro */
-.hero-reel,.reel-card,.modal-overlay{--text:#fff7ea;--muted:rgba(255,247,234,.75);--accent:#f0c89a;--accent2:#e8b27a;--accent3:#d9a066;--panel:#4a3524;--border:rgba(255,247,234,.18)}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:var(--body);overflow-x:hidden;cursor:none}
 
@@ -37,15 +35,13 @@ body::before{content:'';position:fixed;inset:0;opacity:.6;pointer-events:none;z-
 
 /* NAV */
 nav{position:fixed;top:0;left:0;right:0;z-index:9999;isolation:isolate;transform:translateZ(0);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:1.5rem 3rem;background:linear-gradient(to bottom, rgba(251,246,236,.98) 0%, rgba(251,246,236,.98) 75%, transparent 100%);backdrop-filter:blur(2px)}
-.nav-logo{font-family:var(--display);font-size:1.6rem;letter-spacing:.12em}
-.nav-logo span{color:var(--accent)}
 .nav-links{display:flex;gap:2.5rem;list-style:none}
 .nav-links a{font-family:var(--mono);font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
 .nav-links a:hover{color:var(--accent)}
 .nav-logo svg{height:32px;width:auto;display:block;fill:var(--accent)}
 
 /* HERO */
-#hero{min-height:100vh;display:grid;grid-template-columns:1fr;align-items:center;padding:8rem 3rem 4rem;position:relative;overflow:hidden}
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr;align-items:center;padding:8rem 3rem 4rem;position:relative;overflow:hidden;--hero-fs:clamp(4.5rem,9vw,10rem)}
 .hero-glow{position:absolute;top:-20%;right:-10%;width:60vw;height:60vw;background:radial-gradient(ellipse,rgba(from var(--accent3) r g b / .16),transparent 60%);pointer-events:none}
 .hero-glow2{position:absolute;bottom:-10%;left:5%;width:40vw;height:40vw;background:radial-gradient(ellipse,rgba(from var(--accent3) r g b / .16),transparent 60%);pointer-events:none}
 .hero-content{position:relative;z-index:1}
@@ -58,33 +54,12 @@ nav{position:fixed;top:0;left:0;right:0;z-index:9999;isolation:isolate;transform
 .hero-actions{display:flex;gap:1rem;opacity:0;animation:fadeUp .8s .8s forwards}
 .btn-primary{font-family:var(--mono);font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;color:var(--bg);background:var(--accent);padding:1rem 2rem;text-decoration:none;transition:box-shadow .2s}
 .btn-primary:hover{background:var(--accent2);box-shadow:0 8px 30px rgba(from var(--accent2) r g b / .3)}
-.btn-secondary{font-family:var(--mono);font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text);border:1px solid rgba(43,33,24,.35);padding:1rem 2rem;text-decoration:none;transition:border-color .2s}
-.btn-secondary:hover{border-color:var(--text)}
-#hero{--hero-fs:clamp(4.5rem,9vw,10rem)}
 .hero-name{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;margin-bottom:1.5rem}
 .hero-name .hero-title{grid-column:1 / -1;grid-row:1}
-.hero-art{grid-column:2 / -1;grid-row:1;justify-self:center;height:calc(var(--hero-fs) * 2.76);width:auto;max-width:100%;fill:var(--accent);opacity:0;animation:fadeUp .8s .6s forwards}
-
-/* HERO REEL PREVIEW */
-.hero-reel{position:relative;z-index:1;aspect-ratio:16/9;background:var(--panel);border:1px solid var(--border);overflow:hidden;opacity:0;animation:fadeIn 1s .8s forwards;cursor:pointer}
-.reel-visual-bg{position:absolute;inset:0}
-.reel-orb{position:absolute;border-radius:50%;filter:blur(40px)}
-.orb1{width:200px;height:200px;background:rgba(232,190,140,.28);top:-50px;right:-50px;animation:orb1 6s ease-in-out infinite}
-.orb2{width:150px;height:150px;background:rgba(200,130,70,.26);bottom:20px;left:30px;animation:orb2 8s ease-in-out infinite}
-.orb3{width:180px;height:180px;background:rgba(240,210,170,.20);top:50%;left:50%;transform:translate(-50%,-50%);animation:orb3 7s ease-in-out infinite}
-@keyframes orb1{0%,100%{transform:translate(0,0)}50%{transform:translate(-20px,30px)}}
-@keyframes orb2{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-20px)}}
-@keyframes orb3{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.2)}}
-.reel-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(40,28,18,.35);transition:background .3s;z-index:5}
-.hero-reel:hover .reel-overlay{background:rgba(40,28,18,.15)}
-.play-btn{width:70px;height:70px;border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;background:rgba(from var(--accent) r g b / .08);transition:transform .2s}
-.hero-reel:hover .play-btn{transform:scale(1.1)}
-.play-btn svg{margin-left:4px}
-.reel-label{position:absolute;bottom:1rem;left:1rem;font-family:var(--mono);font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);z-index:5}
-.reel-label strong{color:var(--accent)}
+.hero-art{grid-column:2 / -1;grid-row:1;fill:var(--accent);opacity:0;animation:fadeUp .8s .6s forwards}
 
 /* HERO STATS */
-.hero-stats{position:absolute;bottom:3rem;left:3rem;right:3rem;display:flex;gap:3rem;border-top:1px solid var(--border);padding-top:2rem;opacity:0;animation:fadeUp .8s 1s forwards}
+.hero-stats{margin-top:3rem;display:flex;gap:3rem;border-top:1px solid var(--border);padding-top:2rem;opacity:0;animation:fadeUp .8s 1s forwards}
 .stat{display:flex;flex-direction:column;gap:.2rem}
 .stat-num{font-family:var(--display);font-size:2.2rem;color:var(--accent2);line-height:1}
 .stat-label{font-family:var(--mono);font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
@@ -98,43 +73,6 @@ section{position:relative}
 .section-link:hover{color:var(--accent)}
 .section-link::after{content:'→'}
 
-/* REELS GRID */
-#reels{padding:6rem 3rem;background:var(--bg-alt)}
-.reels-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px}
-.reel-card{position:relative;aspect-ratio:16/9;overflow:hidden;cursor:pointer}
-/* Featured: full width row, max-width centered, bigger title */
-.reel-card.featured{grid-column:1 / -1;max-width:70%;margin:0 auto;width:100%}
-.reel-card.featured .reel-card-title{font-size:2.2rem}
-.reel-card.featured .reel-card-meta{font-size:.75rem}
-
-/* Gradient fallback backgrounds */
-.reel-card-bg{position:absolute;inset:0}
-.rc-1{background:linear-gradient(135deg,#3a2a1c,#6b4a30,#2a1d12)}
-.rc-2{background:linear-gradient(135deg,#4a3322,#8a5f3c,#33231a)}
-.rc-3{background:linear-gradient(135deg,#43301f,#9a6b43,#2e2015)}
-.rc-4{background:linear-gradient(135deg,#38281b,#7a5535,#291c12)}
-
-/* THUMBNAIL (shown over gradient when loaded) */
-.reel-thumb{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .4s, transform .5s ease;z-index:1}
-.reel-thumb.loaded{opacity:1}
-.reel-card:hover .reel-thumb{transform:scale(1.05)}
-.reel-thumb-tint{position:absolute;inset:0;z-index:2;background:linear-gradient(to top,rgba(40,28,18,.9) 0%,rgba(40,28,18,.45) 50%,rgba(40,28,18,.2) 100%)}
-
-.reel-card-overlay{position:absolute;inset:0;z-index:3;transition:background .3s}
-.reel-card:hover .reel-card-overlay{background:rgba(from var(--accent) r g b / .03)}
-.reel-card-content{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:space-between;padding:1.2rem}
-.reel-card-top{display:flex;justify-content:space-between;align-items:flex-start}
-.reel-badge{font-family:var(--mono);font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;padding:.3rem .7rem;border:1px solid;backdrop-filter:blur(8px)}
-.badge-vfx{color:var(--accent);border-color:rgba(from var(--accent) r g b / .4);background:rgba(from var(--accent) r g b / .06)}
-.badge-motion{color:var(--accent);border-color:rgba(from var(--accent) r g b / .4);background:rgba(from var(--accent) r g b / .06)}
-.badge-comp{color:var(--accent);border-color:rgba(from var(--accent) r g b / .4);background:rgba(from var(--accent) r g b / .06)}
-.badge-3d{color:var(--accent);border-color:rgba(from var(--accent) r g b / .4);background:rgba(from var(--accent) r g b / .06)}
-.reel-play{width:42px;height:42px;border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;background:rgba(40,28,18,.55);opacity:0;transform:scale(.85);transition:opacity .2s,transform .2s,background .2s}
-.reel-card:hover .reel-play{opacity:1;transform:scale(1);background:rgba(from var(--accent) r g b / .12);border-color:var(--accent)}
-.reel-card-title{font-family:var(--display);font-size:1.4rem;line-height:1;margin-bottom:.4rem;letter-spacing:.02em}
-.reel-card.featured .reel-card-title{font-size:2rem}
-.reel-card-meta{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;gap:1rem}
-
 /* POSTER GRID */
 #works{padding:6rem 3rem}
 .works-filter{display:flex;gap:.5rem;margin-bottom:2.5rem;flex-wrap:wrap}
@@ -143,10 +81,8 @@ section{position:relative}
 
 /* Uniform poster grid — all cards same size, vertical 2:3 ratio */
 .posters-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:2px}
-.poster-item{position:relative;aspect-ratio:2/3;overflow:hidden;cursor:pointer;transition:opacity .3s,transform .3s;background:var(--panel);border:none}
-
-/* Remove tall/wide overrides — all same size now */
-.poster-item.tall,.poster-item.wide{grid-row:unset;grid-column:unset}
+.poster-item{position:relative;aspect-ratio:2/3;overflow:hidden;transition:opacity .3s,transform .3s;background:var(--panel);border:none}
+.poster-item[role="button"]{cursor:pointer}
 
 /* Image fills the frame completely, fully visible */
 .poster-frame{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--panel)}
@@ -175,26 +111,22 @@ section{position:relative}
 .gal-modal{position:fixed;inset:0;z-index:9500;background:rgba(34,24,16,.85);display:flex;padding:clamp(1.5rem,6vh,4rem) 1rem;overflow-y:auto}
 .gal-modal[hidden]{display:none}
 .gal-box{position:relative;width:min(1100px,100%);margin:auto;background:var(--bg);padding:2.5rem}
-.gal-box .mosaic{columns:3 220px}
 .gal-close{position:sticky;top:.8rem;z-index:2;display:grid;place-items:center;width:44px;height:44px;margin:-1.4rem -1.4rem calc(1.4rem - 44px) auto;border-radius:50%;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:1.6rem;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(34,24,16,.3)}
 .gal-close:hover{background:var(--accent);border-color:var(--accent);color:#fff}
   body.gal-open{overflow:hidden}
   body.gal-open nav{z-index:1}
 .gal-title{font-family:var(--display);font-size:clamp(2rem,5vw,3.4rem);line-height:1;margin:.2rem 0}
 .gal-role{font-family:var(--mono);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:1.6rem}
-  body.gal-open{overflow:hidden}
 
 /* OTROS TRABAJOS */  
 #otros{padding:6rem 3rem}
 .mosaic{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));grid-auto-rows:200px;grid-auto-flow:dense;gap:6px}
-.mosaic-item{margin:0;background:var(--panel)}
-.mosaic-item{position:relative}
-.mosaic-item img{transition:transform .35s ease,box-shadow .35s ease}
+.mosaic-item{margin:0;background:var(--panel);position:relative}
+.mosaic-item img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease,box-shadow .35s ease}
   @media (hover:hover){
     .mosaic-item:hover{z-index:5}
     .mosaic-item:hover img{transform:scale(1.07);box-shadow:0 14px 34px rgba(43,33,24,.28)}
   }
-.mosaic-item img{display:block;width:100%;height:100%;object-fit:cover}
 .mosaic-item.wide{grid-column:span 2}
 .mosaic-item.tall{grid-row:span 2}
 .mosaic-item.big{grid-column:span 2;grid-row:span 2}
@@ -234,7 +166,7 @@ section{position:relative}
 .contact-card:hover::before{transform:scaleX(1)}
 .contact-card:hover .contact-card-icon,
 .contact-card:hover .contact-card-body,
-.contact-card:hover .contact-card-arrow{color:var(--bg);position:relative;z-index:1}
+.contact-card:hover .contact-card-arrow{color:var(--bg)}
 
 .contact-card-icon{flex-shrink:0;width:48px;height:48px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--accent);transition:border-color .2s,color .2s;position:relative;z-index:1}
 .contact-card:hover .contact-card-icon{border-color:rgba(255,255,255,.4)}
@@ -273,62 +205,28 @@ footer{padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify
 .footer-socials a{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
 .footer-socials a:hover{color:var(--accent)}
 
-/* MODAL */
-.modal-overlay{position:fixed;inset:0;z-index:1000;background:rgba(34,24,16,.95);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(10px)}
-.modal-overlay.open{opacity:1;pointer-events:all}
-.modal-box{position:relative;width:80vw;max-width:1000px}
-.modal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem}
-.modal-video-title{font-family:var(--display);font-size:1.4rem;letter-spacing:.05em;color:var(--text)}
-.modal-close-btn{font-family:var(--mono);font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);cursor:pointer;background:none;border:none;display:flex;align-items:center;gap:.5rem;transition:color .2s}
-.modal-close-btn:hover{color:var(--accent2)}
-.modal-video-area{position:relative;aspect-ratio:16/9;background:var(--panel);border:1px solid var(--border);overflow:hidden}
-.modal-video-area iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
-/* Thumbnail-click player */
-.yt-facade{position:absolute;inset:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.yt-facade-img{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.85);transition:filter .2s}
-.yt-facade:hover .yt-facade-img{filter:brightness(1)}
-.yt-facade-btn{position:relative;z-index:2;width:72px;height:72px;background:#a95a18;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 24px rgba(169,90,24,.5)}
-.yt-facade:hover .yt-facade-btn{transform:scale(1.1);box-shadow:0 6px 32px rgba(169,90,24,.7)}
-.yt-facade-btn svg{margin-left:5px}
-/* Placeholder when no ID set */
-.modal-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem}
-.modal-placeholder-icon{font-size:3rem;color:var(--accent);opacity:.4}
-.modal-placeholder-text{font-family:var(--mono);font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);text-align:center;line-height:1.9}
-.modal-placeholder-text strong{color:var(--accent)}
-
 /* ANIMATIONS */
 @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .reveal{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease}
 .reveal.visible{opacity:1;transform:translateY(0)}
 .reveal-d1{transition-delay:.1s}
-.reveal-d2{transition-delay:.2s}
 
 /* RESPONSIVE */
-@media(max-width:1450px){
-  .hero-stats{position:static;left:auto;right:auto;bottom:auto;margin-top:3rem}
-  #hero{padding-bottom:4rem}
-}
-
 @media(max-width:1024px){
-  #hero{grid-template-columns:1fr;padding-top:7rem}
-  .hero-reel{display:none}
-  .hero-stats{position:static;margin-top:3rem}
+  #hero{padding-top:7rem}
+  .hero-art{display:none}
   .about-grid{grid-template-columns:1fr;gap:3rem}
   .contact-cards{grid-template-columns:1fr}
   .posters-grid{grid-template-columns:repeat(3,1fr)}
-  .reel-card.featured{max-width:100%}
   nav{padding:1.2rem 1.5rem}
   .nav-links{display:none}
-  .modal-box{width:92vw}
 }
 @media(max-width:640px){
   nav{padding:1rem}
   #hero{padding:6.5rem 1.2rem 4rem}
-  #reels,#works,#about,#contact, #otros{padding:4rem 1.2rem}
+  #works,#about,#contact,#otros{padding:4rem 1.2rem}
   .posters-grid{grid-template-columns:repeat(2,1fr)}
-  .reels-grid{grid-template-columns:1fr}
-  .reel-card.featured{max-width:100%}
   footer{flex-direction:column;gap:1rem;text-align:center}
 }
 </style>
@@ -552,9 +450,9 @@ footer{padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify
   <div class="posters-grid reveal">
 
     <!-- POSTER 1 — tall (ocupa 2 filas) -->
-    <div class="poster-item tall" data-cat="others">
+    <div class="poster-item" data-cat="others">
       <div class="poster-frame">
-        <img class="work-poster-img" src="https://i.postimg.cc/wBd8xPtL/gaua.jpg" alt="Proyecto 1" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <img class="work-poster-img" src="https://i.postimg.cc/wBd8xPtL/gaua.jpg" alt="Gaua" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div class="poster-placeholder">
           <div class="poster-placeholder-icon">&#128444;</div>
           <div class="poster-placeholder-label">poster 1</div>
@@ -578,7 +476,7 @@ footer{padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify
     <!-- POSTER 2 -->
     <div class="poster-item" data-cat="netflix">
       <div class="poster-frame">
-        <img class="work-poster-img" src="https://i.postimg.cc/9fj5XS4t/la-casa-de-papel.jpg" alt="Proyecto 2" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <img class="work-poster-img" src="https://i.postimg.cc/9fj5XS4t/la-casa-de-papel.jpg" alt="La casa de papel" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div class="poster-placeholder">
           <div class="poster-placeholder-icon">&#128444;</div>
           <div class="poster-placeholder-label">poster 2</div>
@@ -597,7 +495,7 @@ footer{padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify
     <!-- POSTER 3 -->
     <div class="poster-item" data-cat="netflix">
       <div class="poster-frame">
-        <img class="work-poster-img" src="https://i.postimg.cc/7Ly8PcCg/cien-anos-de-soledad.jpg" alt="Proyecto 3" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <img class="work-poster-img" src="https://i.postimg.cc/7Ly8PcCg/cien-anos-de-soledad.jpg" alt="Cien años de soledad" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div class="poster-placeholder">
           <div class="poster-placeholder-icon">&#128444;</div>
           <div class="poster-placeholder-label">poster 3</div>
@@ -614,9 +512,9 @@ footer{padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify
     </div>
 
     <!-- POSTER 4 — wide (ocupa 2 columnas) -->
-    <div class="poster-item wide" data-cat="netflix">
+    <div class="poster-item" data-cat="netflix">
       <div class="poster-frame">
-        <img class="work-poster-img" src="https://i.postimg.cc/FKQ5Fqf0/sky-rojo.jpg" alt="Proyecto 4" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <img class="work-poster-img" src="https://i.postimg.cc/FKQ5Fqf0/sky-rojo.jpg" alt="Sky Rojo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div class="poster-placeholder">
           <div class="poster-placeholder-icon">&#128444;</div>
           <div class="poster-placeholder-label">poster 4 (horizontal)</div>
@@ -635,7 +533,7 @@ footer{padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify
     <!-- POSTER 5 -->
     <div class="poster-item" data-cat="others">
       <div class="poster-frame">
-        <img class="work-poster-img" src="https://i.postimg.cc/vmdF8j1z/el-nido.jpg" alt="Proyecto 5" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <img class="work-poster-img" src="https://i.postimg.cc/vmdF8j1z/el-nido.jpg" alt="El nido" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div class="poster-placeholder">
           <div class="poster-placeholder-icon">&#128444;</div>
           <div class="poster-placeholder-label">poster 5</div>
@@ -654,7 +552,7 @@ footer{padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify
     <!-- POSTER 6 -->
     <div class="poster-item" data-cat="others">
       <div class="poster-frame">
-        <img class="work-poster-img" src="https://i.postimg.cc/xdSDj7kg/la-cena.jpg" alt="Proyecto 6" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <img class="work-poster-img" src="https://i.postimg.cc/xdSDj7kg/la-cena.jpg" alt="La cena" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div class="poster-placeholder">
           <div class="poster-placeholder-icon">&#128444;</div>
           <div class="poster-placeholder-label">poster 6</div>
@@ -671,9 +569,9 @@ footer{padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify
     </div>
 
     <!-- POSTER 7 — tall (ocupa 2 filas) -->
-    <div class="poster-item tall" data-cat="others">
+    <div class="poster-item" data-cat="others">
       <div class="poster-frame">
-        <img class="work-poster-img" src="https://i.postimg.cc/YSfcv3gF/irati.jpg" alt="Proyecto 7" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <img class="work-poster-img" src="https://i.postimg.cc/YSfcv3gF/irati.jpg" alt="Irati" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div class="poster-placeholder">
           <div class="poster-placeholder-icon">&#128444;</div>
           <div class="poster-placeholder-label">poster 7</div>
@@ -692,7 +590,7 @@ footer{padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify
     <!-- POSTER 8 -->
     <div class="poster-item" data-cat="disney">
       <div class="poster-frame">
-        <img class="work-poster-img" src="https://i.postimg.cc/s29FMcSS/cristobal-balenciaga.jpg" alt="Proyecto 8" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <img class="work-poster-img" src="https://i.postimg.cc/s29FMcSS/cristobal-balenciaga.jpg" alt="Cristobal Balenciaga" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div class="poster-placeholder">
           <div class="poster-placeholder-icon">&#128444;</div>
           <div class="poster-placeholder-label">poster 8</div>
@@ -711,7 +609,7 @@ footer{padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify
         <!-- POSTER 9 — cambia el número y los datos -->
     <div class="poster-item" data-cat="others">
       <div class="poster-frame">
-        <img class="work-poster-img" src="https://i.postimg.cc/3wCMkBpg/ena-la-reina-victoria-eugenia.jpg" alt="Proyecto 9"
+        <img class="work-poster-img" src="https://i.postimg.cc/3wCMkBpg/ena-la-reina-victoria-eugenia.jpg" alt="Ena. La reina Victoria Eugenia"
             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div class="poster-placeholder">
           <div class="poster-placeholder-icon">&#128444;</div>
@@ -731,7 +629,7 @@ footer{padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify
         <!-- POSTER 10 — cambia el número y los datos -->
     <div class="poster-item" data-cat="netflix">
       <div class="poster-frame">
-        <img class="work-poster-img" src="https://i.postimg.cc/d0mMhBdG/hermana-muerte.jpg" alt="Proyecto 9"
+        <img class="work-poster-img" src="https://i.postimg.cc/d0mMhBdG/hermana-muerte.jpg" alt="Hermana muerte"
             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div class="poster-placeholder">
           <div class="poster-placeholder-icon">&#128444;</div>
@@ -751,7 +649,7 @@ footer{padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify
     <!-- POSTER 11 — cambia el número y los datos -->
     <div class="poster-item" data-cat="prime">
       <div class="poster-frame">
-        <img class="work-poster-img" src="https://i.postimg.cc/jjQVDXNH/dime-tu-nombre.jpg" alt="Proyecto 9"
+        <img class="work-poster-img" src="https://i.postimg.cc/jjQVDXNH/dime-tu-nombre.jpg" alt="Dime tu nombre"
             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div class="poster-placeholder">
           <div class="poster-placeholder-icon">&#128444;</div>
@@ -771,7 +669,7 @@ footer{padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify
     <!-- POSTER 12 — cambia el número y los datos -->
     <div class="poster-item" data-cat="netflix">
       <div class="poster-frame">
-        <img class="work-poster-img" src="https://i.postimg.cc/d0mMhBdm/la-noche-mas-larga.jpg" alt="Proyecto 9"
+        <img class="work-poster-img" src="https://i.postimg.cc/d0mMhBdm/la-noche-mas-larga.jpg" alt="La noche mas larga"
             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div class="poster-placeholder">
           <div class="poster-placeholder-icon">&#128444;</div>
@@ -848,7 +746,7 @@ footer{padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify
       <p class="about-text">He colaborado con productoras nacionales e internacionales, aportando mi visi&oacute;n artistica y conocimiento t&eacute;cnico para dar vida a historias &uacute;nicas.</p>
       <div class="about-skills">
         <div class="skill-item" style="--w:95%"><div class="skill-name">Design</div><div class="skill-level">95% Experto</div></div>
-        <div class="skill-item" style="--w:88%"><div class="skill-name">Retocuhing</div><div class="skill-level">88% Avanzado</div></div>
+        <div class="skill-item" style="--w:88%"><div class="skill-name">Retouching</div><div class="skill-level">88% Avanzado</div></div>
         <div class="skill-item" style="--w:80%"><div class="skill-name">Composici&oacute;n</div><div class="skill-level">80% Avanzado</div></div>
         <div class="skill-item" style="--w:92%"><div class="skill-name">Video Edit</div><div class="skill-level">92% Experto</div></div>
       </div>
@@ -904,7 +802,7 @@ footer{padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify
       </div>
 
       <!-- LINKEDIN — cambia TU_USUARIO por tu usuario de LinkedIn -->
-      <a href="https://www.linkedin.com/in/diego-ruiz-de-sotto-775321144//" target="_blank" rel="noopener" class="contact-card">
+      <a href="https://www.linkedin.com/in/diego-ruiz-de-sotto-775321144/" target="_blank" rel="noopener" class="contact-card">
         <div class="contact-card-icon">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
             <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
@@ -920,7 +818,7 @@ footer{padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify
       </a>
 
       <!-- CV — cambia TU_ENLACE_DRIVE por el enlace de tu PDF en Google Drive -->
-      <a href="https://drive.google.com/file/d/1yQRLGLlQZIzgBmFJcd9dbDH0xetr4iYs/view?usp=sharing" target="_blank" rel="noopener" class="contact-card contact-card-highlight">
+      <a href="https://drive.google.com/file/d/1yQRLGLlQZIzgBmFJcd9dbDH0xetr4iYs/view?usp=sharing" target="_blank" rel="noopener" class="contact-card">
         <div class="contact-card-icon">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
@@ -972,11 +870,10 @@ var ring = document.getElementById('cursor-ring');
 var mx=0, my=0, rx=0, ry=0;
 document.addEventListener('mousemove', function(e){ mx=e.clientX; my=e.clientY; cur.style.left=mx+'px'; cur.style.top=my+'px'; });
 (function loop(){ rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(loop); })();
-document.querySelectorAll('a,button,.reel-card,.work-item').forEach(function(el){
+document.querySelectorAll('a,button,.poster-item,.contact-card').forEach(function(el){
   el.addEventListener('mouseenter', function(){ cur.style.width='20px'; cur.style.height='20px'; ring.style.width='60px'; ring.style.height='60px'; });
   el.addEventListener('mouseleave', function(){ cur.style.width='12px'; cur.style.height='12px'; ring.style.width='36px'; ring.style.height='36px'; });
 });
-
 
 
 // ── EMAIL REVEAL + COPY ────────────────────────────────────────────────────
@@ -1051,6 +948,7 @@ function filterWorks(cat, btn) {
   }
 
   document.querySelectorAll('.poster-item').forEach(function(item){
+    if (!item.querySelector('.work-gallery img')) return;
     item.setAttribute('tabindex', '0');
     item.setAttribute('role', 'button');
     item.addEventListener('click', function(){ openGallery(item); });
@@ -1063,18 +961,6 @@ function filterWorks(cat, btn) {
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !modal.hidden) closeGallery(); });
 })();
 
-// ── FORM ──────────────────────────────────────────────────────────
-function submitForm(e) {
-  e.preventDefault();
-  var btn = e.target.querySelector('.form-submit');
-  btn.textContent = 'Mensaje Enviado!';
-  btn.style.background = 'var(--accent3)';
-  setTimeout(function(){
-    btn.textContent = 'Enviar Mensaje →';
-    btn.style.background = 'var(--accent)';
-    e.target.reset();
-  }, 3000);
-}
 </script>
 </body>
 </html>
