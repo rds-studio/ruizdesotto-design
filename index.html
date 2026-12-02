@@ -433,10 +433,10 @@ footer{padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify
     <a href="#" class="section-link">Ver todos</a>
   </div>
   <div class="works-filter reveal">
-    <button class="filter-btn active" onclick="filterWorks('all',this)">Todos</button>
-    <button class="filter-btn" onclick="filterWorks('netflix',this)">Clasicos</button>
-    <button class="filter-btn" onclick="filterWorks('prime',this)">Modernos</button>
-    <button class="filter-btn" onclick="filterWorks('others',this)">Others</button>
+    <button class="filter-btn active" onclick="filterWorks('todos',this)">Todos</button>
+    <button class="filter-btn" onclick="filterWorks('clasicos',this)">Clasicos</button>
+    <button class="filter-btn" onclick="filterWorks('modernos',this)">Modernos</button>
+    <button class="filter-btn" onclick="filterWorks('otros',this)">Otros</button>
   </div>
 
   <!-- ============================================================
@@ -449,21 +449,21 @@ footer{padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify
 
   <div class="posters-grid reveal">
 
-    <!-- POSTER 1 — tall (ocupa 2 filas) -->
-    <div class="poster-item" data-cat="others">
+    <!-- POSTER 1 -->
+    <div class="poster-item" data-cat="clasicos">
       <div class="poster-frame">
         <img class="work-poster-img" src="https://i.postimg.cc/wBd8xPtL/gaua.jpg" alt="Gaua" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div class="poster-placeholder">
           <div class="poster-placeholder-icon">&#128444;</div>
-          <div class="poster-placeholder-label">poster 1</div>
-          <div class="poster-placeholder-hint">src="TU_IMAGEN_1.jpg"</div>
+          <div class="poster-placeholder-label">proyectos</div>
+          <div class="poster-placeholder-hint">Denisa y Diego</div>
         </div>
       </div>
       <div class="poster-overlay">
         <div class="poster-info">
-          <div class="poster-year">2024</div>
-          <div class="poster-title">Gaua</div>
-          <div class="poster-role">VFX</div>
+          <div class="poster-year">2026</div>
+          <div class="poster-title">Denisa y Diego</div>
+          <div class="poster-role">Design</div>
         </div>
       </div>
       <div class="work-gallery" hidden>
@@ -473,216 +473,100 @@ footer{padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify
       </div>
     </div>
 
+
     <!-- POSTER 2 -->
-    <div class="poster-item" data-cat="netflix">
+    <div class="poster-item" data-cat="clasicos">
       <div class="poster-frame">
-        <img class="work-poster-img" src="https://i.postimg.cc/9fj5XS4t/la-casa-de-papel.jpg" alt="La casa de papel" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <img class="work-poster-img" src="https://i.postimg.cc/wBd8xPtL/gaua.jpg" alt="Gaua" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div class="poster-placeholder">
           <div class="poster-placeholder-icon">&#128444;</div>
-          <div class="poster-placeholder-label">poster 2</div>
-          <div class="poster-placeholder-hint">src="TU_IMAGEN_2.jpg"</div>
-        </div>
-      </div>
-      <div class="poster-overlay">
-        <div class="poster-info">
-          <div class="poster-year">2021</div>
-          <div class="poster-title">La casa de papel</div>
-          <div class="poster-role">VFX</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- POSTER 3 -->
-    <div class="poster-item" data-cat="netflix">
-      <div class="poster-frame">
-        <img class="work-poster-img" src="https://i.postimg.cc/7Ly8PcCg/cien-anos-de-soledad.jpg" alt="Cien años de soledad" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="poster-placeholder">
-          <div class="poster-placeholder-icon">&#128444;</div>
-          <div class="poster-placeholder-label">poster 3</div>
-          <div class="poster-placeholder-hint">src="TU_IMAGEN_3.jpg"</div>
-        </div>
-      </div>
-      <div class="poster-overlay">
-        <div class="poster-info">
-          <div class="poster-year">2024</div>
-          <div class="poster-title">Cien años de soledad</div>
-          <div class="poster-role">VFX</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- POSTER 4 — wide (ocupa 2 columnas) -->
-    <div class="poster-item" data-cat="netflix">
-      <div class="poster-frame">
-        <img class="work-poster-img" src="https://i.postimg.cc/FKQ5Fqf0/sky-rojo.jpg" alt="Sky Rojo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="poster-placeholder">
-          <div class="poster-placeholder-icon">&#128444;</div>
-          <div class="poster-placeholder-label">poster 4 (horizontal)</div>
-          <div class="poster-placeholder-hint">src="TU_IMAGEN_4.jpg"</div>
-        </div>
-      </div>
-      <div class="poster-overlay">
-        <div class="poster-info">
-          <div class="poster-year">2021</div>
-          <div class="poster-title">Sky Rojo</div>
-          <div class="poster-role">VFX</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- POSTER 5 -->
-    <div class="poster-item" data-cat="others">
-      <div class="poster-frame">
-        <img class="work-poster-img" src="https://i.postimg.cc/vmdF8j1z/el-nido.jpg" alt="El nido" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="poster-placeholder">
-          <div class="poster-placeholder-icon">&#128444;</div>
-          <div class="poster-placeholder-label">poster 5</div>
-          <div class="poster-placeholder-hint">src="TU_IMAGEN_5.jpg"</div>
+          <div class="poster-placeholder-label">proyectos</div>
+          <div class="poster-placeholder-hint">Irene y David</div>
         </div>
       </div>
       <div class="poster-overlay">
         <div class="poster-info">
           <div class="poster-year">2026</div>
-          <div class="poster-title">El nido</div>
-          <div class="poster-role">VFX</div>
+          <div class="poster-title">Irene y David</div>
+          <div class="poster-role">Design</div>
         </div>
+      </div>
+      <div class="work-gallery" hidden>
+        <img data-src="imagenes/gaua/01.jpg" alt="Gaua, plano 1">
+        <img data-src="imagenes/gaua/02.jpg" alt="Gaua, plano 2">
+        <img data-src="imagenes/gaua/03.jpg" alt="Gaua, plano 3">
       </div>
     </div>
 
-    <!-- POSTER 6 -->
-    <div class="poster-item" data-cat="others">
+    <!-- POSTER 3 -->
+    <div class="poster-item" data-cat="otros">
       <div class="poster-frame">
-        <img class="work-poster-img" src="https://i.postimg.cc/xdSDj7kg/la-cena.jpg" alt="La cena" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <img class="work-poster-img" src="https://i.postimg.cc/wBd8xPtL/gaua.jpg" alt="Gaua" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div class="poster-placeholder">
           <div class="poster-placeholder-icon">&#128444;</div>
-          <div class="poster-placeholder-label">poster 6</div>
-          <div class="poster-placeholder-hint">src="TU_IMAGEN_6.jpg"</div>
+          <div class="poster-placeholder-label">proyectos</div>
+          <div class="poster-placeholder-hint">Patri y Dami</div>
+        </div>
+      </div>
+      <div class="poster-overlay">
+        <div class="poster-info">
+          <div class="poster-year">2026</div>
+          <div class="poster-title">Patri y Dami</div>
+          <div class="poster-role">Design</div>
+        </div>
+      </div>
+      <div class="work-gallery" hidden>
+        <img data-src="imagenes/gaua/01.jpg" alt="Gaua, plano 1">
+        <img data-src="imagenes/gaua/02.jpg" alt="Gaua, plano 2">
+        <img data-src="imagenes/gaua/03.jpg" alt="Gaua, plano 3">
+      </div>
+    </div>
+
+    <!-- POSTER 4 -->
+    <div class="poster-item" data-cat="clasicos">
+      <div class="poster-frame">
+        <img class="work-poster-img" src="https://i.postimg.cc/wBd8xPtL/gaua.jpg" alt="Gaua" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="poster-placeholder">
+          <div class="poster-placeholder-icon">&#128444;</div>
+          <div class="poster-placeholder-label">proyectos</div>
+          <div class="poster-placeholder-hint">Maria y Luis</div>
+        </div>
+      </div>
+      <div class="poster-overlay">
+        <div class="poster-info">
+          <div class="poster-year">2026</div>
+          <div class="poster-title">Maria y Luis</div>
+          <div class="poster-role">Design</div>
+        </div>
+      </div>
+      <div class="work-gallery" hidden>
+        <img data-src="imagenes/gaua/01.jpg" alt="Gaua, plano 1">
+        <img data-src="imagenes/gaua/02.jpg" alt="Gaua, plano 2">
+        <img data-src="imagenes/gaua/03.jpg" alt="Gaua, plano 3">
+      </div>
+    </div>
+
+    <!-- POSTER 5 -->
+    <div class="poster-item" data-cat="modernos">
+      <div class="poster-frame">
+        <img class="work-poster-img" src="https://i.postimg.cc/wBd8xPtL/gaua.jpg" alt="Gaua" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="poster-placeholder">
+          <div class="poster-placeholder-icon">&#128444;</div>
+          <div class="poster-placeholder-label">proyectos</div>
+          <div class="poster-placeholder-hint">Maria y Pedro</div>
         </div>
       </div>
       <div class="poster-overlay">
         <div class="poster-info">
           <div class="poster-year">2025</div>
-          <div class="poster-title">La cena</div>
-          <div class="poster-role">VFX</div>
+          <div class="poster-title">Maria y Pedro</div>
+          <div class="poster-role">Design</div>
         </div>
       </div>
-    </div>
-
-    <!-- POSTER 7 — tall (ocupa 2 filas) -->
-    <div class="poster-item" data-cat="others">
-      <div class="poster-frame">
-        <img class="work-poster-img" src="https://i.postimg.cc/YSfcv3gF/irati.jpg" alt="Irati" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="poster-placeholder">
-          <div class="poster-placeholder-icon">&#128444;</div>
-          <div class="poster-placeholder-label">poster 7</div>
-          <div class="poster-placeholder-hint">src="TU_IMAGEN_7.jpg"</div>
-        </div>
-      </div>
-      <div class="poster-overlay">
-        <div class="poster-info">
-          <div class="poster-year">2022</div>
-          <div class="poster-title">Irati</div>
-          <div class="poster-role">VFX</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- POSTER 8 -->
-    <div class="poster-item" data-cat="disney">
-      <div class="poster-frame">
-        <img class="work-poster-img" src="https://i.postimg.cc/s29FMcSS/cristobal-balenciaga.jpg" alt="Cristobal Balenciaga" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="poster-placeholder">
-          <div class="poster-placeholder-icon">&#128444;</div>
-          <div class="poster-placeholder-label">poster 8</div>
-          <div class="poster-placeholder-hint">src="TU_IMAGEN_8.jpg"</div>
-        </div>
-      </div>
-      <div class="poster-overlay">
-        <div class="poster-info">
-          <div class="poster-year">2024</div>
-          <div class="poster-title">Cristobal Balenciaga</div>
-          <div class="poster-role">VFX</div>
-        </div>
-      </div>
-    </div>
-
-        <!-- POSTER 9 — cambia el número y los datos -->
-    <div class="poster-item" data-cat="others">
-      <div class="poster-frame">
-        <img class="work-poster-img" src="https://i.postimg.cc/3wCMkBpg/ena-la-reina-victoria-eugenia.jpg" alt="Ena. La reina Victoria Eugenia"
-            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="poster-placeholder">
-          <div class="poster-placeholder-icon">&#128444;</div>
-          <div class="poster-placeholder-label">poster 9</div>
-          <div class="poster-placeholder-hint">src="TU_IMAGEN_9.jpg"</div>
-        </div>
-      </div>
-      <div class="poster-overlay">
-        <div class="poster-info">
-          <div class="poster-year">2024</div>
-          <div class="poster-title">Ena. La reina Victoria Eugenia</div>
-          <div class="poster-role">VFX</div>
-        </div>
-      </div>
-    </div>
-
-        <!-- POSTER 10 — cambia el número y los datos -->
-    <div class="poster-item" data-cat="netflix">
-      <div class="poster-frame">
-        <img class="work-poster-img" src="https://i.postimg.cc/d0mMhBdG/hermana-muerte.jpg" alt="Hermana muerte"
-            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="poster-placeholder">
-          <div class="poster-placeholder-icon">&#128444;</div>
-          <div class="poster-placeholder-label">poster 9</div>
-          <div class="poster-placeholder-hint">src="TU_IMAGEN_9.jpg"</div>
-        </div>
-      </div>
-      <div class="poster-overlay">
-        <div class="poster-info">
-          <div class="poster-year">2023</div>
-          <div class="poster-title">Hermana muerte</div>
-          <div class="poster-role">VFX</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- POSTER 11 — cambia el número y los datos -->
-    <div class="poster-item" data-cat="prime">
-      <div class="poster-frame">
-        <img class="work-poster-img" src="https://i.postimg.cc/jjQVDXNH/dime-tu-nombre.jpg" alt="Dime tu nombre"
-            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="poster-placeholder">
-          <div class="poster-placeholder-icon">&#128444;</div>
-          <div class="poster-placeholder-label">poster 9</div>
-          <div class="poster-placeholder-hint">src="TU_IMAGEN_9.jpg"</div>
-        </div>
-      </div>
-      <div class="poster-overlay">
-        <div class="poster-info">
-          <div class="poster-year">2025</div>
-          <div class="poster-title">Dime tu nombre</div>
-          <div class="poster-role">VFX</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- POSTER 12 — cambia el número y los datos -->
-    <div class="poster-item" data-cat="netflix">
-      <div class="poster-frame">
-        <img class="work-poster-img" src="https://i.postimg.cc/d0mMhBdm/la-noche-mas-larga.jpg" alt="La noche mas larga"
-            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="poster-placeholder">
-          <div class="poster-placeholder-icon">&#128444;</div>
-          <div class="poster-placeholder-label">poster 9</div>
-          <div class="poster-placeholder-hint">src="TU_IMAGEN_9.jpg"</div>
-        </div>
-      </div>
-      <div class="poster-overlay">
-        <div class="poster-info">
-          <div class="poster-year">2022</div>
-          <div class="poster-title">La noche mas larga</div>
-          <div class="poster-role">VFX</div>
-        </div>
+      <div class="work-gallery" hidden>
+        <img data-src="imagenes/gaua/01.jpg" alt="Gaua, plano 1">
+        <img data-src="imagenes/gaua/02.jpg" alt="Gaua, plano 2">
+        <img data-src="imagenes/gaua/03.jpg" alt="Gaua, plano 3">
       </div>
     </div>
 
