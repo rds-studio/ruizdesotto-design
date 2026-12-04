@@ -26,8 +26,8 @@ html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:var(--body);overflow-x:hidden;cursor:none}
 
 /* CURSOR */
-#cursor{position:fixed;width:12px;height:12px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s}
-#cursor-ring{position:fixed;width:36px;height:36px;border:1px solid var(--accent);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%)}
+#cursor{position:fixed;width:12px;height:12px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:10001;transform:translate(-50%,-50%);transition:width .2s,height .2s}
+#cursor-ring{position:fixed;width:36px;height:36px;border:1px solid var(--accent);border-radius:50%;pointer-events:none;z-index:10001;transform:translate(-50%,-50%)}
 
 /* NOISE + SCAN */
 body::before{content:'';position:fixed;inset:0;opacity:.6;pointer-events:none;z-index:9000;
@@ -232,22 +232,26 @@ footer{padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify
 
 /* VISOR DE IMAGEN (dentro de la galería) */
 .gal-box .mosaic-item{cursor:zoom-in}
-.lb{position:fixed;inset:0;z-index:9600;background:rgba(20,14,9,.94);display:flex;align-items:center;justify-content:center}
+.lb{position:fixed;inset:0;z-index:10000;background:rgba(20,14,9,.94);display:flex;align-items:center;justify-content:center}
 .lb[hidden]{display:none}
 .lb-fig{margin:0;display:flex;flex-direction:column;align-items:center;gap:.8rem;max-width:calc(100vw - 9rem)}
-.lb-fig img{display:block;max-width:100%;max-height:calc(100vh - 8rem);object-fit:contain}
+.lb-fig img{display:block;max-width:100%;max-height:calc(100vh - 9rem);max-height:calc(100dvh - 9rem);object-fit:contain}
 .lb-fig figcaption{font-family:var(--mono);font-size:.7rem;letter-spacing:.15em;color:rgba(255,247,234,.75)}
 .lb-btn{position:absolute;display:grid;place-items:center;width:52px;height:52px;padding:0;border-radius:50%;border:1px solid rgba(255,247,234,.35);background:rgba(34,24,16,.6);color:#fff7ea;font-size:2rem;line-height:1;cursor:pointer}
 .lb-btn:hover{background:var(--accent3);border-color:var(--accent3)}
+.lb-btn:focus{outline:none}
 .lb-prev{left:1.2rem;top:50%;transform:translateY(-50%)}
 .lb-next{right:1.2rem;top:50%;transform:translateY(-50%)}
-.lb-close{top:calc(1rem + env(safe-area-inset-top,0px));right:1.2rem}
+.lb-close{position:fixed;top:calc(1rem + env(safe-area-inset-top,0px));right:1.2rem;z-index:3;background:rgba(34,24,16,.85)}
 .lb.single .lb-prev,.lb.single .lb-next{display:none}
 @media(max-width:640px){
   .lb-fig{max-width:100vw}
   .lb-btn{width:44px;height:44px}
   .lb-prev{left:.5rem}
   .lb-next{right:.5rem}
+#otros .mosaic-item{cursor:zoom-in}
+body.lb-open{overflow:hidden}
+body.lb-open nav{z-index:1}
 }
 </style>
 </head>
@@ -618,16 +622,16 @@ footer{padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify
   </div>
 
   <div class="mosaic">
-    <figure class="mosaic-item tall reveal"><img src="https://i.postimg.cc/BbNC36gK/diego-deni-cartel-01.jpg" alt="Descripción del trabajo" loading="lazy"></figure>
-    <figure class="mosaic-item tall reveal"><img src="https://i.postimg.cc/VvfMcZwz/diego-deni-chaleco-01.jpg" alt="Descripción del trabajo" loading="lazy"></figure>
-    <figure class="mosaic-item big reveal"><img src="https://i.postimg.cc/1Xm6Z7Ss/diego-deni-vinos-01.jpg" alt="Descripción del trabajo" loading="lazy"></figure>
-    <figure class="mosaic-item big reveal"><img src="https://i.postimg.cc/DzqymbbR/patrian-inv-03.jpg" alt="Descripción del trabajo" loading="lazy"></figure>
-    <figure class="mosaic-item tall reveal"><img src="https://i.postimg.cc/zvpkNBjw/patrian-cartel-01.jpg" alt="Descripción del trabajo" loading="lazy"></figure>
-    <figure class="mosaic-item big reveal"><img src="https://i.postimg.cc/MGyKXjQJ/pedro-maria-inv-03.jpg" alt="Descripción del trabajo" loading="lazy"></figure>
-    <figure class="mosaic-item big reveal"><img src="https://i.postimg.cc/tJqPHvbC/diego-deni-seating-02.jpg" alt="Descripción del trabajo" loading="lazy"></figure>
-    <figure class="mosaic-item tall reveal"><img src="https://i.postimg.cc/gjzRPtpw/diego-deni-sobaos-01.jpg" alt="Descripción del trabajo" loading="lazy"></figure>
-    <figure class="mosaic-item big reveal"><img src="https://i.postimg.cc/wxNRL7Yz/ire-david-inv-01.jpg" alt="Descripción del trabajo" loading="lazy"></figure>
-    <figure class="mosaic-item big reveal"><img src="https://i.postimg.cc/fWdSmJQW/mery-luis-inv-03.jpg" alt="Descripción del trabajo" loading="lazy"></figure>
+    <figure class="mosaic-item tall reveal"><img src="https://i.postimg.cc/BbNC36gK/diego-deni-cartel-01.jpg" alt="Cartel vertical, de lona, con el diseño de las invitaciones para la entrada" loading="lazy"></figure>
+    <figure class="mosaic-item tall reveal"><img src="https://i.postimg.cc/VvfMcZwz/diego-deni-chaleco-01.jpg" alt="Diseño personalizado del forro del chaleco, hecho en seda" loading="lazy"></figure>
+    <figure class="mosaic-item big reveal"><img src="https://i.postimg.cc/1Xm6Z7Ss/diego-deni-vinos-01.jpg" alt="Diseño con botellas para el seating plan de las mesas" loading="lazy"></figure>
+    <figure class="mosaic-item big reveal"><img src="https://i.postimg.cc/DzqymbbR/patrian-inv-03.jpg" alt="Invitaciones de boda con temática de cine" loading="lazy"></figure>
+    <figure class="mosaic-item tall reveal"><img src="https://i.postimg.cc/zvpkNBjw/patrian-cartel-01.jpg" alt="Cartel vertical, de lona, con el diseño de las invitaciones para la entrada" loading="lazy"></figure>
+    <figure class="mosaic-item big reveal"><img src="https://i.postimg.cc/MGyKXjQJ/pedro-maria-inv-03.jpg" alt="Invitaciones de boda con un estilo más moderno" loading="lazy"></figure>
+    <figure class="mosaic-item big reveal"><img src="https://i.postimg.cc/tJqPHvbC/diego-deni-seating-02.jpg" alt="Diseño con botellas para el seating plan de las mesas" loading="lazy"></figure>
+    <figure class="mosaic-item tall reveal"><img src="https://i.postimg.cc/gjzRPtpw/diego-deni-sobaos-01.jpg" alt="Idea y diseño para un corner de Sobaos pasiegos" loading="lazy"></figure>
+    <figure class="mosaic-item big reveal"><img src="https://i.postimg.cc/wxNRL7Yz/ire-david-inv-01.jpg" alt="Invitaciones de boda con temática madrileña" loading="lazy"></figure>
+    <figure class="mosaic-item big reveal"><img src="https://i.postimg.cc/fWdSmJQW/mery-luis-inv-03.jpg" alt="Invitaciones de boda con un estilo mas clásico" loading="lazy"></figure>
     <!-- copia la línea <figure> por cada imagen nueva -->
   </div>
 </section>
@@ -794,6 +798,7 @@ footer{padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify
     <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Imagen siguiente">&#8250;</button>
   </div>
 <script>
+
 // ── CURSOR ─────────────────────────────────────────────────────────────────
 var cur  = document.getElementById('cursor');
 var ring = document.getElementById('cursor-ring');
@@ -901,25 +906,32 @@ function filterWorks(cat, btn) {
     lbCount.textContent = (pos + 1) + ' / ' + pics.length;
     new Image().src = pics[(pos + 1) % pics.length].src;
   }
-  function openLb(i){
-    pics = Array.prototype.slice.call(grid.querySelectorAll('img'));
+  function openLb(i, box){
+    pics = Array.prototype.slice.call(box.querySelectorAll('img'));
     lbFocus = document.activeElement;
     lb.classList.toggle('single', pics.length < 2);
     showPic(i);
     lb.hidden = false;
+    document.body.classList.add('lb-open');
     document.getElementById('lbClose').focus();
   }
   function closeLb(){
     lb.hidden = true;
+    document.body.classList.remove('lb-open');
     lbImg.removeAttribute('src');
     if (lbFocus) lbFocus.focus();
   }
 
-  grid.addEventListener('click', function(e){
-    var fig = e.target.closest('.mosaic-item');
-    if (!fig) return;
-    openLb(Array.prototype.indexOf.call(grid.querySelectorAll('.mosaic-item'), fig));
-  });
+  function bindViewer(box){
+    box.addEventListener('click', function(e){
+      var fig = e.target.closest('.mosaic-item');
+      if (!fig) return;
+      var items = box.querySelectorAll('.mosaic-item');
+      openLb(Array.prototype.indexOf.call(items, fig), box);
+    });
+  }
+  bindViewer(grid);
+  bindViewer(document.querySelector('#otros .mosaic'));
   document.getElementById('lbPrev').addEventListener('click', function(){ showPic(pos - 1); });
   document.getElementById('lbNext').addEventListener('click', function(){ showPic(pos + 1); });
   document.getElementById('lbClose').addEventListener('click', closeLb);
