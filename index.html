@@ -229,6 +229,26 @@ footer{padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify
   .posters-grid{grid-template-columns:repeat(2,1fr)}
   footer{flex-direction:column;gap:1rem;text-align:center}
 }
+
+/* VISOR DE IMAGEN (dentro de la galería) */
+.gal-box .mosaic-item{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:9600;background:rgba(20,14,9,.94);display:flex;align-items:center;justify-content:center}
+.lb[hidden]{display:none}
+.lb-fig{margin:0;display:flex;flex-direction:column;align-items:center;gap:.8rem;max-width:calc(100vw - 9rem)}
+.lb-fig img{display:block;max-width:100%;max-height:calc(100vh - 8rem);object-fit:contain}
+.lb-fig figcaption{font-family:var(--mono);font-size:.7rem;letter-spacing:.15em;color:rgba(255,247,234,.75)}
+.lb-btn{position:absolute;display:grid;place-items:center;width:52px;height:52px;padding:0;border-radius:50%;border:1px solid rgba(255,247,234,.35);background:rgba(34,24,16,.6);color:#fff7ea;font-size:2rem;line-height:1;cursor:pointer}
+.lb-btn:hover{background:var(--accent3);border-color:var(--accent3)}
+.lb-prev{left:1.2rem;top:50%;transform:translateY(-50%)}
+.lb-next{right:1.2rem;top:50%;transform:translateY(-50%)}
+.lb-close{top:calc(1rem + env(safe-area-inset-top,0px));right:1.2rem}
+.lb.single .lb-prev,.lb.single .lb-next{display:none}
+@media(max-width:640px){
+  .lb-fig{max-width:100vw}
+  .lb-btn{width:44px;height:44px}
+  .lb-prev{left:.5rem}
+  .lb-next{right:.5rem}
+}
 </style>
 </head>
 <body>
@@ -764,6 +784,15 @@ footer{padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify
       <div class="mosaic" id="galGrid"></div>
     </div>
   </div>
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Visor de imágenes" hidden>
+    <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Cerrar imagen">&times;</button>
+    <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Imagen anterior">&#8249;</button>
+    <figure class="lb-fig">
+      <img id="lbImg" alt="">
+      <figcaption id="lbCount"></figcaption>
+    </figure>
+    <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Imagen siguiente">&#8250;</button>
+  </div>
 <script>
 // ── CURSOR ─────────────────────────────────────────────────────────────────
 var cur  = document.getElementById('cursor');
@@ -859,7 +888,60 @@ function filterWorks(cat, btn) {
   });
   document.getElementById('galClose').addEventListener('click', closeGallery);
   modal.addEventListener('click', function(e){ if (e.target === modal) closeGallery(); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !modal.hidden) closeGallery(); });
+  // ── VISOR DE IMAGEN ──
+  var lb = document.getElementById('lb');
+  var lbImg = document.getElementById('lbImg');
+  var lbCount = document.getElementById('lbCount');
+  var pics = [], pos = 0, lbFocus = null, touchX = null;
+
+  function showPic(i){
+    pos = (i + pics.length) % pics.length;
+    lbImg.src = pics[pos].src;
+    lbImg.alt = pics[pos].alt;
+    lbCount.textContent = (pos + 1) + ' / ' + pics.length;
+    new Image().src = pics[(pos + 1) % pics.length].src;
+  }
+  function openLb(i){
+    pics = Array.prototype.slice.call(grid.querySelectorAll('img'));
+    lbFocus = document.activeElement;
+    lb.classList.toggle('single', pics.length < 2);
+    showPic(i);
+    lb.hidden = false;
+    document.getElementById('lbClose').focus();
+  }
+  function closeLb(){
+    lb.hidden = true;
+    lbImg.removeAttribute('src');
+    if (lbFocus) lbFocus.focus();
+  }
+
+  grid.addEventListener('click', function(e){
+    var fig = e.target.closest('.mosaic-item');
+    if (!fig) return;
+    openLb(Array.prototype.indexOf.call(grid.querySelectorAll('.mosaic-item'), fig));
+  });
+  document.getElementById('lbPrev').addEventListener('click', function(){ showPic(pos - 1); });
+  document.getElementById('lbNext').addEventListener('click', function(){ showPic(pos + 1); });
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+
+  lb.addEventListener('touchstart', function(e){ touchX = e.changedTouches[0].clientX; }, {passive:true});
+  lb.addEventListener('touchend', function(e){
+    if (touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if (Math.abs(dx) > 50) showPic(pos + (dx < 0 ? 1 : -1));
+  }, {passive:true});
+
+  document.addEventListener('keydown', function(e){
+    if (!lb.hidden) {
+      if (e.key === 'ArrowLeft') showPic(pos - 1);
+      else if (e.key === 'ArrowRight') showPic(pos + 1);
+      else if (e.key === 'Escape') closeLb();
+      return;
+    }
+    if (e.key === 'Escape' && !modal.hidden) closeGallery();
+  });
 })();
 
 </script>
